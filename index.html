@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Receita Rápida</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header img {
+      max-width: 220px;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #eab308;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .pay {
+      background: #22c55e;
+      color: black;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- Substitua o src pela sua logo -->
+  <img src="logo.png" alt="Receita Rápida" />
+  <h1>Receita Rápida</h1>
+  <p>Aprenda receitas de forma simples e rápida</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🔍 Pesquisar receita</h2>
+    <input type="text" id="search" placeholder="Ex: bolo, lasanha, sorvete..." />
+    <button onclick="pesquisar()">Pesquisar</button>
+    <p id="contador"></p>
+  </div>
+
+  <div class="card" id="resultado" style="display:none;"></div>
+
+  <div class="card" id="pagamento" style="display:none;">
+    <h2>🔒 Limite gratuito atingido</h2>
+    <p>Você usou as <b>3 pesquisas grátis</b>.</p>
+    <p>Para acesso ilimitado, assine por <b>R$ 14,99 / mês</b>.</p>
+
+    <a href="https://wa.me/554598128235" target="_blank">
+      <button class="pay">Pagar pelo WhatsApp</button>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Receita Rápida</p>
+</footer>
+
+<script>
+  let limite = 3;
+  let usadas = localStorage.getItem("pesquisas") || 0;
+
+  document.getElementById("contador").innerText = `Pesquisas grátis restantes: ${limite - usadas}`;
+
+  function pesquisar() {
+    if (usadas >= limite) {
+      document.getElementById("pagamento").style.display = "block";
+      return;
+    }
+
+    let termo = document.getElementById("search").value;
+    if (termo === "") return;
+
+    usadas++;
+    localStorage.setItem("pesquisas", usadas);
+
+    document.getElementById("contador").innerText = `Pesquisas grátis restantes: ${limite - usadas}`;
+
+    document.getElementById("resultado").style.display = "block";
+    document.getElementById("resultado").innerHTML = `
+      <h2>📖 Receita de ${termo}</h2>
+      <p>Esta é uma receita exemplo. Em um site profissional, aqui entraria o conteúdo completo da receita pesquisada.</p>
+      <ul>
+        <li>Ingredientes</li>
+        <li>Modo de preparo</li>
+        <li>Dicas</li>
+      </ul>
+    `;
+  }
+</script>
+
+</body>
+</html>
