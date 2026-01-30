@@ -139,3 +139,94 @@
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Receitas Infinitas</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+.recipe {
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+</style>
+</head>
+<body>
+
+<h1>🍽️ Receitas Infinitas</h1>
+
+<input type="text" id="search" placeholder="Buscar receita..." onkeyup="buscarReceita()">
+
+<div id="lista"></div>
+
+<script>
+// 👉 BANCO DE RECEITAS (SEM LIMITE)
+const receitas = [
+    "Bolo de chocolate",
+    "Bolo de cenoura",
+    "Bolo de milho",
+    "Brownie",
+    "Pudim",
+    "Brigadeiro",
+    "Beijinho",
+    "Lasanha",
+    "Macarrão à bolonhesa",
+    "Pizza caseira",
+    "Hambúrguer artesanal",
+    "Frango grelhado",
+    "Frango assado",
+    "Carne moída",
+    "Peixe frito",
+    "Arroz branco",
+    "Feijão",
+    "Salada verde",
+    "Sopa de legumes",
+    "Suco de laranja",
+    "Suco de limão",
+    "Vitamina de banana",
+    "Milkshake de chocolate",
+    "Smoothie detox",
+    "Chá gelado",
+    // 👉 ADICIONE QUANTAS RECEITAS QUISER AQUI
+];
+
+// MOSTRAR TODAS
+function mostrarReceitas(lista) {
+    const div = document.getElementById("lista");
+    div.innerHTML = "";
+    lista.forEach(r => {
+        div.innerHTML += `<div class="recipe">${r}</div>`;
+    });
+}
+
+// BUSCAR
+function buscarReceita() {
+    const termo = document.getElementById("search").value.toLowerCase();
+    const filtradas = receitas.filter(r =>
+        r.toLowerCase().includes(termo)
+    );
+    mostrarReceitas(filtradas);
+}
+
+// INICIAR
+mostrarReceitas(receitas);
+</script>
+
+</body>
+</html>
